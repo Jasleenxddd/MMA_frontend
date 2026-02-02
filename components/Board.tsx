@@ -173,12 +173,15 @@ function Column({ column }: { column: ColumnType }) {
             {column.title}
           </h3>
           <span
-            className={`text-xs font-medium ${
-              isBlue ? "text-blue-600" : "text-orange-600"
-            }`}
-          >
-            {column.count}
-          </span>
+  className={`text-xs font-medium px-2 py-0.5 rounded-full shadow-sm ${
+    isBlue
+      ? "bg-blue-50 text-blue-600 shadow-blue-100"
+      : "bg-orange-50 text-orange-600 shadow-orange-100"
+  }`}
+>
+  {column.count}
+</span>
+
         </div>
 
         <div className="flex items-center gap-2 text-gray-400">
@@ -197,7 +200,6 @@ function Column({ column }: { column: ColumnType }) {
 }
 
 /* ---------- CARD ---------- */
-
 function CardItem({ card }: { card: Card }) {
   const isNotStarted = card.status === "Not Started";
   const isInResearch = card.status === "In Research";
